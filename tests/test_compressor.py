@@ -1,4 +1,5 @@
 import os
+import sys
 import shutil
 import tempfile
 import unittest
@@ -151,6 +152,7 @@ class ArchiveSafetyTests(unittest.TestCase):
             with zipfile.ZipFile(info[0], "r") as zf:
                 self.assertIn("-report.txt", zf.namelist())
 
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Nautilus paths are Linux-specific")
     def test_nautilus_uri_decoding_with_percent_and_newline(self):
         from unittest.mock import patch
         import zip_folder
