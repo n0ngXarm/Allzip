@@ -18,9 +18,12 @@ echo "ตำแหน่งโปรเจกต์: ${SCRIPT_DIR}"
 # 1. Create target directories
 mkdir -p "${BIN_DIR}" "${APP_DIR}" "${NAUTILUS_SCRIPTS_DIR}" "${LOCAL_SHARE_ALLZIP}"
 
-# 2. Copy allzip library module to ~/.local/share/allzip
+# 2. Copy allzip library module and logo to ~/.local/share/allzip
 echo "กำลังติดตั้งโมดูล allzip ไปที่ ${LOCAL_SHARE_ALLZIP}..."
 cp -rf "${SCRIPT_DIR}/allzip" "${LOCAL_SHARE_ALLZIP}/"
+if [ -f "${SCRIPT_DIR}/assets/logo.png" ]; then
+    cp -f "${SCRIPT_DIR}/assets/logo.png" "${LOCAL_SHARE_ALLZIP}/logo.png"
+fi
 
 # 3. Copy launcher script to ~/.local/bin/zip-folder
 echo "กำลังติดตั้งคำสั่ง zip-folder ไปที่ ${BIN_DIR}..."
@@ -29,7 +32,11 @@ chmod +x "${BIN_DIR}/zip-folder"
 
 # 4. Install desktop launcher
 echo "กำลังติดตั้ง Desktop Application..."
-cp -f "${SCRIPT_DIR}/allzip.desktop" "${APP_DIR}/allzip.desktop"
+if [ -f "${LOCAL_SHARE_ALLZIP}/logo.png" ]; then
+    sed "s|^Icon=.*|Icon=${LOCAL_SHARE_ALLZIP}/logo.png|" "${SCRIPT_DIR}/allzip.desktop" > "${APP_DIR}/allzip.desktop"
+else
+    cp -f "${SCRIPT_DIR}/allzip.desktop" "${APP_DIR}/allzip.desktop"
+fi
 
 # 5. Install Nautilus Script
 echo "กำลังเชื่อมต่อเข้ากับเมนูคลิกขวา Nautilus..."

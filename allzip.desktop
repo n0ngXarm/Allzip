@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Allzip - บีบอัดเป็น ZIP
-Name[th]=Allzip - บีบอัดเป็น ZIP
+Name=Allzip
+Name[th]=Allzip
 GenericName=บีบอัดไฟล์และโฟลเดอร์
 GenericName[th]=บีบอัดไฟล์และโฟลเดอร์
 Comment=กดเพื่อเลือกไฟล์/โฟลเดอร์ หรือลากไฟล์มาวางเพื่อบีบอัดเป็น ZIP ทันที
