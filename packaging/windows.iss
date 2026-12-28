@@ -1,7 +1,7 @@
 [Setup]
 AppId=n0ngXarm.Allzip
 AppName=Allzip
-AppVersion=1.1.1
+AppVersion=1.1.2
 AppPublisher=n0ngXarm
 AppPublisherURL=https://github.com/n0ngXarm/Allzip
 DefaultDirName={localappdata}\Programs\Allzip
@@ -12,7 +12,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 DisableProgramGroupPage=yes
 OutputDir=..\dist\installer
-OutputBaseFilename=Allzip-1.1.1-windows-x64-setup
+OutputBaseFilename=Allzip-1.1.2-windows-x64-setup
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\Allzip.exe
 LicenseFile=..\LICENSE

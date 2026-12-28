@@ -3,17 +3,25 @@
 <p align="center"><img src="assets/logo.png" width="160" alt="Allzip logo"></p>
 
 <p align="center">
-  <b>เครื่องมือบีบอัดไฟล์และโฟลเดอร์เป็น ZIP ความเร็วสูงในคลิกเดียวสำหรับ Linux (GNOME Nautilus)</b><br>
-  <i>Ultra-fast 1-click ZIP compressor for files and folders natively integrated into Linux desktop.</i>
+  <b>เครื่องมือบีบอัดไฟล์และโฟลเดอร์เป็น ZIP ความเร็วสูงในคลิกเดียวสำหรับ Linux (GNOME Nautilus) และ Windows</b><br>
+  <i>Ultra-fast 1-click ZIP compressor for files and folders on Linux GNOME Nautilus and Windows.</i>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
   <img src="https://img.shields.io/badge/Python-3.8+-yellow.svg" alt="Python 3.8+">
-  <img src="https://img.shields.io/badge/Platform-Linux%20%2F%20GNOME-orange.svg" alt="Platform: Linux">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-orange.svg" alt="Platform: Linux and Windows">
+  <a href="https://github.com/n0ngXarm/Allzip/actions/workflows/tests.yml"><img src="https://github.com/n0ngXarm/Allzip/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://ko-fi.com/n0ngXarm"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=flat&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
   <a href="https://buymeacoffee.com/n0ngXarm"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/n0ngXarm/Allzip/releases/download/v1.1.2/Allzip-1.1.2-windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%201.1.2%20Setup.exe-107973?style=for-the-badge" alt="Download Windows Setup.exe"></a>
+  <a href="https://github.com/n0ngXarm/Allzip/releases/latest"><img src="https://img.shields.io/badge/Releases-Latest%20v1.1.2-205b97?style=for-the-badge" alt="Latest Release"></a>
+</p>
+
+<p align="center"><b>ใช้ฟรี 100% ออฟไลน์</b> · Windows มี Setup.exe พร้อม runtime · Linux ติดตั้งผ่าน <code>./install.sh</code></p>
 
 ---
 
@@ -139,7 +147,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Windows 10/11 x64
 
-[ดาวน์โหลด Allzip 1.1.1 Setup.exe](https://github.com/n0ngXarm/Allzip/releases/download/v1.1.1/Allzip-1.1.1-windows-x64-setup.exe) · [ผลและไฟล์ตรวจสอบ](https://github.com/n0ngXarm/Allzip/releases/tag/v1.1.1)
+[ดาวน์โหลด Allzip 1.1.2 Setup.exe](https://github.com/n0ngXarm/Allzip/releases/download/v1.1.2/Allzip-1.1.2-windows-x64-setup.exe) · [ผลและไฟล์ตรวจสอบ](https://github.com/n0ngXarm/Allzip/releases/tag/v1.1.2)
 
 เปิด Setup.exe แล้วทำตามขั้นตอน ติดตั้งเฉพาะบัญชีผู้ใช้ มีทางลัด Start Menu และถอนติดตั้งผ่าน Settings → Apps ได้ ไม่ต้องลง Python หรือ Node.js เอง
 
