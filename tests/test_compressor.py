@@ -141,3 +141,24 @@ class ArchiveSafetyTests(unittest.TestCase):
             self.assertFalse(ok)
             self.assertFalse(Path(str(source)+'.zip').exists())
             self.assertFalse(list(Path(folder).glob('.allzip-*')))
+
+    def test_compress_dash_prefixed_filename(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dash_file = Path(folder) / "-report.txt"
+            dash_file.write_text("dash test", encoding="utf-8")
+            ok, info = compress_item(str(dash_file))
+            self.assertTrue(ok, info)
+            with zipfile.ZipFile(info[0], "r") as zf:
+                self.assertIn("-report.txt", zf.namelist())
+
+    def test_nautilus_uri_decoding_with_percent_and_newline(self):
+        from unittest.mock import patch
+        import zip_folder
+        with tempfile.TemporaryDirectory() as folder:
+            files = [
+                os.path.join(folder, "a 100%.txt"),
+                os.path.join(folder, "line\nbreak.txt"),
+            ]
+            uris = "\n".join(Path(p).as_uri() for p in files) + "\n"
+            with patch.dict(os.environ, {"NAUTILUS_SCRIPT_SELECTED_URIS": uris}, clear=True):
+                self.assertEqual(zip_folder._nautilus_paths(), files)

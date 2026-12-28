@@ -8,6 +8,7 @@ import os
 import sys
 import shutil
 import subprocess
+from urllib.parse import unquote_to_bytes
 
 # Ensure allzip package is on python path
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +19,21 @@ for path in (SCRIPT_DIR, LOCAL_SHARE):
 
 from allzip.core import compress_item, get_human_size
 from allzip.notify import send_notification
+
+
+def _has_gui() -> bool:
+    return bool(os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY'))
+
+
+def _nautilus_paths() -> list:
+    uris = [u for u in os.environ.get('NAUTILUS_SCRIPT_SELECTED_URIS', '').splitlines() if u]
+    if uris and all(u.startswith('file:///') for u in uris):
+        return [os.fsdecode(unquote_to_bytes(u.removeprefix('file://'))) for u in uris]
+    nautilus_paths = os.environ.get('NAUTILUS_SCRIPT_SELECTED_FILE_PATHS', '').strip()
+    if nautilus_paths:
+        return [p.strip() for p in nautilus_paths.splitlines() if p.strip()]
+    return []
+
 
 def main():
     if os.name == 'nt':
@@ -35,19 +51,15 @@ def main():
             (folder/'verified.txt').write_text('ok')
         else:windows_main(sys.argv[1:],smoke='--smoke-test' in sys.argv)
         return 0
-    raw_targets = []
-
-    # 1. Check Nautilus Script environment
-    nautilus_paths = os.environ.get('NAUTILUS_SCRIPT_SELECTED_FILE_PATHS', '').strip()
-    if nautilus_paths:
-        raw_targets = [p.strip() for p in nautilus_paths.splitlines() if p.strip()]
-    elif len(sys.argv) > 1:
+    # 1. Check Nautilus Script environment (prefer URIs to preserve % and newlines)
+    raw_targets = _nautilus_paths()
+    if not raw_targets and len(sys.argv) > 1:
         # 2. Check command line arguments / drag & drop
         raw_targets = [p.strip() for p in sys.argv[1:] if p.strip()]
 
     # 3. If no targets provided (e.g. launched from app launcher), open Zenity picker
     if not raw_targets:
-        if shutil.which('zenity') and os.environ.get('DISPLAY'):
+        if shutil.which('zenity') and _has_gui():
             res = subprocess.run([
                 'zenity', '--file-selection',
                 '--multiple',
@@ -112,7 +124,7 @@ def main():
     if errors:
         real_errors = [e for e in errors if "ยกเลิกโดยผู้ใช้" not in e]
         if real_errors:
-            if shutil.which('zenity') and os.environ.get('DISPLAY'):
+            if shutil.which('zenity') and _has_gui():
                 subprocess.run([
                     'zenity', '--error',
                     '--title=บีบอัดไม่สำเร็จบางรายการ',

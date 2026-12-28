@@ -6,6 +6,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+
+def _has_gui() -> bool:
+    return bool(os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY'))
+
+
 def get_human_size(num_bytes: int) -> str:
     val = float(num_bytes)
     for unit in ['B', 'KB', 'MB', 'GB']:
@@ -49,7 +54,7 @@ def resolve_destination(target_path: str, auto_rename: bool = False) -> tuple:
             counter += 1
 
     # File already exists: prompt user with Zenity if display available
-    if shutil.which('zenity') and os.environ.get('DISPLAY'):
+    if shutil.which('zenity') and _has_gui():
         cmd = [
             'zenity', '--question',
             '--title=พบไฟล์ชื่อซ้ำ',
@@ -133,7 +138,7 @@ def compress_item(target: str, auto_rename: bool = False, skip_existing_zip: boo
 
     # Progress dialog check for large items (> 25MB or > 50 files)
     progress_proc = None
-    if is_dir and shutil.which('zenity') and os.environ.get('DISPLAY'):
+    if is_dir and shutil.which('zenity') and _has_gui():
         size, count = get_dir_size_and_count(target)
         if size > 25 * 1024 * 1024 or count > 50:
             try:
